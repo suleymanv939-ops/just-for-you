@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for You ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#19372e,#07120f 70%);
+ color:white;font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden;
+}
+
+h1{color:#f4dba0;font-size:34px;margin:35px 10px 8px;font-weight:normal}
+.subtitle{color:#d7c9b0;font-style:italic}
+
+.tree{
+ position:relative;width:290px;height:370px;
+ margin:30px auto 0;
+}
+
+.layer{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;
+ border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;
+ border-bottom:var(--h) solid #17613c;
+ filter:drop-shadow(0 0 12px #164d32);
+}
+
+.l1{top:0;--w:65px;--h:105px}
+.l2{top:65px;--w:105px;--h:135px}
+.l3{top:145px;--w:145px;--h:165px}
+
+.trunk{
+ position:absolute;top:300px;left:125px;
+ width:40px;height:65px;background:#70452c;
+}
+
+.star{
+ position:absolute;top:-29px;left:125px;
+ color:#ffe9a6;font-size:39px;
+ text-shadow:0 0 20px gold;
+ animation:glow 1.5s infinite alternate;
+ z-index:3;
+}
+
+@keyframes glow{
+ to{text-shadow:0 0 30px white,0 0 45px gold}
+}
+
+.photo{
+ position:absolute;
+ width:72px;height:82px;
+ object-fit:cover;
+ border:3px solid #e6c77c;
+ border-radius:50%;
+ box-shadow:0 0 16px #eacb80;
+ cursor:pointer;
+ z-index:5;
+ transition:.3s;
+ background:#17372b;
+}
+
+.photo:active{transform:scale(1.1)}
+
+.p1{top:92px;left:109px}
+.p2{top:195px;left:30px}
+.p3{top:195px;right:30px}
+
+.lights{
+ position:absolute;inset:0;z-index:2;
+ pointer-events:none;
+ background:
+ radial-gradient(circle at 50% 28%,#ffe49a 2px,transparent 4px),
+ radial-gradient(circle at 30% 53%,#ffb7a5 3px,transparent 5px),
+ radial-gradient(circle at 72% 58%,#ffe49a 3px,transparent 5px),
+ radial-gradient(circle at 50% 75%,#ffb7a5 3px,transparent 5px);
+ animation:glow 1.2s infinite alternate;
+}
+
+.message{
+ margin:35px auto;padding:22px;
+ width:85%;max-width:380px;
+ border:1px solid #a78b54;
+ border-radius:15px;
+ background:#ffffff0b;
+ color:#f4dfb5;
+ line-height:1.7;
+}
+
+button{
+ background:#b18a4b;color:white;border:0;
+ border-radius:25px;padding:13px 25px;
+ font-size:15px;margin:12px;cursor:pointer;
+}
+
+#letter{display:none}
+
+#popup{
+ display:none;position:fixed;inset:0;
+ background:#000d;z-index:10;
+ align-items:center;justify-content:center;
+}
+
+.popupbox{
+ background:#17372b;border:1px solid #d5b46f;
+ border-radius:18px;padding:30px;
+ width:85%;max-width:330px;
+ color:#f7e3b6;line-height:1.7;
+}
+
+.snow{
+ position:fixed;top:-10px;color:white;
+ pointer-events:none;
+ animation:fall linear infinite;z-index:8;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+footer{padding:20px;color:#c7b99d;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<h1>Merry Christmas ❤️</h1>
+<div class="subtitle">A little world, made just for you...</div>
+
+<div class="tree">
+
+ <div class="star">★</div>
+
+ <div class="layer l1"></div>
+ <div class="layer l2"></div>
+ <div class="layer l3"></div>
+
+ <div class="lights"></div>
+
+ <img class="photo p1" src="./Foto1.jpg" onclick="show(0)" alt="Fotoğraf 1">
+ <img class="photo p2" src="./Foto2.jpg" onclick="show(1)" alt="Fotoğraf 2">
+ <img class="photo p3" src="./Foto3.jpg" onclick="show(2)" alt="Fotoğraf 3">
+
+ <div class="trunk"></div>
+
+</div>
+
+<div class="message">
+ Her ışık bir dilek,<br>
+ her fotoğraf bir anı...<br><br>
+ Bu küçük ağacın en güzel yanı,<br>
+ üzerindeki sensin. ❤️
+</div>
+
+<button onclick="openLetter()">
+ Sana küçük bir mektubum var 💌
+</button>
+
+<div id="letter" class="message">
+
+ <h3>Benim bitter çikolatama ❤️</h3>
+
+ Kalbimi uçuran kız,<br><br>
+
+ Umarım hostes olursun.<br>
+ Minyonları izlemeye gittiğinde
+ sinemadaki partnerim olursun.<br><br>
+
+ Spidermanli pijamamın yanında
+ Hello Kittyli pijamam olursun. ❤️<br><br>
+
+ İyi ki varsın.
+
+</div>
+
+<div id="popup" onclick="closePopup()">
+ <div class="popupbox" id="popuptext"></div>
+</div>
+
+<footer>Made with love, just for you. ✨</footer>
+
+<script>
+
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.getElementById("letter").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+const messages=[
+ "Bu fotoğrafın yeri bende ayrı. ❤️",
+ "Gülüşün, bu ağacın bütün ışıklarından güzel.",
+ "Yeni yılda da birlikte güzel anılar biriktirelim. ❤️"
+];
+
+function show(i){
+ document.getElementById("popuptext").innerText=messages[i];
+ document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+ document.getElementById("popup").style.display="none";
+}
+
+// Fotoğraf yükleme kontrolü
+document.querySelectorAll(".photo").forEach(function(photo){
+ photo.onerror=function(){
+  this.style.border="3px solid #ff7777";
+  this.alt="Fotoğraf bulunamadı: "+this.src.split("/").pop();
+ };
+});
+
+// Kar efekti
+for(let i=0;i<30;i++){
+ let s=document.createElement("div");
+ s.className="snow";
+ s.innerHTML="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=(5+Math.random()*8)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ s.style.fontSize=(10+Math.random()*15)+"px";
+ document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
